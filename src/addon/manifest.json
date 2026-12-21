@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "B站时光机 · 年份搜索",
+  "version": "2.0.0",
+  "description": "在哔哩哔哩视频搜索页指定投稿年份或月份，核对每条公开结果的日期，支持关键词和 UP 主筛选。",
+  "icons": {"16":"16.png","32":"32.png","48":"48.png","128":"128.png"},
+  "action": {
+    "default_title": "搜索指定年份的 B 站投稿",
+    "default_popup": "popup.html",
+    "default_icon": {"16":"16.png","32":"32.png","48":"48.png","128":"128.png"}
+  },
+  "content_scripts": [{
+    "matches": ["https://search.bilibili.com/*"],
+    "js": ["core.js","features.js","shared.js","reader.js","content.js"],
+    "run_at": "document_start",
+    "all_frames": false
+  }]
+}

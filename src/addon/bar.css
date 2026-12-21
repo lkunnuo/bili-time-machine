@@ -1,0 +1,18 @@
+:host{display:block;box-sizing:border-box}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+form{font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;background:#fafbfc;border:1px solid #e8eaf1;color:#212434;display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px auto 5px;padding:11px 14px;border-radius:12px}
+strong{color:#e73770;font-weight:700;white-space:nowrap}
+input,select,button{height:33px;margin:0;border-radius:8px;font:inherit;font-size:13px;color:inherit;outline-offset:2px;outline-color:#ff73a1;border:1px solid #e2e6ef;min-width:0;padding:0 8px;background:white}
+input{flex:1 1 145px;max-width:300px;padding-inline:12px}
+select,button{cursor:pointer}
+button{white-space:nowrap;padding:0 13px}
+#run{background:#f64e83;color:#fff;border:0;font-weight:600}
+#run:hover{background:#e93676}
+#summary{font-size:13px;color:#687081;flex:1 0 auto;text-align:right}
+#clear,#fold{padding:0 4px;color:#606679;border:0;background:none}
+#clear:hover,#fold:hover{color:#e73770}
+.folded{padding-block:4px}
+.folded :is(input,select,#run){display:none}
+@media(max-width:930px){form{gap:6px}#summary{flex:1;text-align:left;min-width:110px}}
+@media(prefers-color-scheme:dark){form{background:#202435;color:#eee;border-color:#33384a;color-scheme:dark}input,select{background:#101727;border-color:#33384a;color:#eee}strong{color:#ff87ae}#clear,#fold,#summary{color:#aab5cd}}

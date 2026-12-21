@@ -1,0 +1,20 @@
+# Local work, browser profiles and exports
+.work/
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
+*.csv
+*.bak
+B站时光机-本机备份-*.json
+test-profile/
+.vs/
+.vscode/
+
+# Distributed through GitHub Releases
+/*.exe
+/*.zip
+/B站时光机.html
+/B站年份筛选插件/
+/SHA256SUMS.txt

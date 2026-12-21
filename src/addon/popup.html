@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>B站时光机 · 年份搜索</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="48.png" alt=""><strong>B站时光机</strong><span>年份搜索</span></header>
+<form autocomplete="off">
+  <label for="word">想找什么视频？</label>
+  <input id="word" type="search" maxlength="180" placeholder="如「2017年 我的世界」" autofocus required>
+  <div class="fields">
+    <label>投稿年份<select id="year"></select></label>
+    <label>月份<select id="month"></select></label>
+    <label>匹配方式<select id="scope"></select></label>
+    <label>排序<select id="order">
+      <option value="totalrank">综合排序</option><option value="click">最多播放</option><option value="pubdate">最新投稿</option>
+      <option value="dm">最多弹幕</option><option value="stow">最多收藏</option>
+    </select></label>
+  </div>
+  <button type="submit">在 B 站搜索</button>
+  <p id="tip" role="status"></p>
+</form>
+<script src="core.js"></script><script src="features.js"></script><script src="shared.js"></script><script src="popup.js"></script>
+</body>
+</html>

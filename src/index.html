@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://*.hdslb.com https://*.biliimg.com; frame-src https://player.bilibili.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <title>B站时光机 · 2017 年</title>
+  <link rel="icon" href="@@ICON@@" type="image/svg+xml">
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  @@SYMBOLS@@
+  <header class="site-top">
+    <div class="top-row">
+      <nav class="portals" aria-label="首页导航">
+        <button id="home" type="button" aria-label="首页" title="回到本年精选"><svg class="ico"><use href="#i-tv"/></svg><span>首页</span></button>
+        <button data-topic="番剧">番剧</button>
+        <button data-topic="电影">电影</button>
+        <button data-topic="游戏">游戏中心</button>
+        <button data-topic="纪录片">纪录片</button>
+        <button data-topic="动漫">动漫</button>
+        <button data-topic="英雄联盟">英雄联盟</button>
+        <button data-topic="拜年祭">拜年祭</button>
+        <button data-topic="我的世界">我的世界</button>
+      </nav>
+      <div class="find-area">
+        <form id="find" role="search" autocomplete="off">
+          <button id="when" type="button" aria-label="选择搜索年份" aria-haspopup="dialog"><svg class="ico"><use href="#i-calendar"/></svg><span id="when-label">2017</span><svg class="ico arrow"><use href="#i-down"/></svg></button>
+          <input type="search" id="keyword" aria-label="搜索选定年份的视频" placeholder="输入关键词、UP 主或 BV 号" maxlength="320" enterkeyhint="search">
+          <button id="clear-keyword" type="button" class="i-button" aria-label="清空搜索" hidden><svg class="ico"><use href="#i-close"/></svg></button>
+          <button id="submit-search" type="submit" aria-label="搜索" title="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
+        </form>
+        <div id="suggest" class="popover" hidden>
+          <div class="suggest-top"><b id="suggest-title">搜点什么</b><button id="close-suggest" class="i-button" aria-label="关闭搜索建议"><svg class="ico"><use href="#i-close"/></svg></button></div>
+          <div id="search-preview" aria-live="polite" hidden></div>
+          <div id="quick-hits" hidden></div>
+          <div id="pinned-block" class="suggest-block" hidden><h3>常用搜索<button class="muted" id="manage-pins">管理</button></h3><div id="pin-items" class="tag-buttons"></div></div>
+          <div id="recent-block" class="suggest-block" hidden><h3>最近搜索<button class="muted" id="clear-recent">清空</button></h3><div id="recent-items" class="tag-buttons"></div></div>
+          <div id="suggest-items"></div>
+          <div class="suggest-foot"><span id="suggest-hint"></span><a id="suggest-external" target="_blank" rel="noreferrer noopener" hidden>去 B 站搜索<svg class="ico"><use href="#i-open"/></svg></a></div>
+        </div>
+      </div>
+      <nav class="top-actions" aria-label="我的视频">
+        <button id="my-library" aria-label="我的片单" title="我的片单" aria-haspopup="dialog"><svg class="ico"><use href="#i-tv"/></svg></button>
+        <button id="watchlist" class="nav-button" aria-pressed="false" title="稍后再看" aria-label="稍后再看"><svg class="ico"><use href="#i-later"/></svg><span>稍后再看</span></button>
+        <button id="saved" class="nav-button" aria-pressed="false"><svg class="ico"><use href="#i-star"/></svg><span>收藏</span></button>
+        <button id="history" class="nav-button" aria-pressed="false"><svg class="ico"><use href="#i-clock"/></svg><span>历史</span></button>
+        <button id="theme" class="nav-button" title="深色模式" aria-label="深色模式"><svg class="ico"><use href="#i-moon"/></svg><span>夜间</span></button>
+        <button id="options" class="nav-button" aria-haspopup="dialog" title="片单、设置与数据" aria-label="片单、设置与数据"><svg class="ico"><use href="#i-settings"/></svg><span>设置</span></button>
+        <button id="random" class="primary" title="在当前结果中随机播放" aria-label="随机播放"><svg class="ico"><use href="#i-shuffle"/></svg><span>随机<span>播放</span></span></button>
+      </nav>
+    </div>
+  </header>
+  <section class="masthead" aria-label="选择投稿时间">
+    <div class="mast-main">
+      <h1><button id="wordmark" title="返回时光机首页" aria-label="B站时光机首页"><img src="@@WORDMARK@@" alt="bilibili" width="115" height="55"><span>时光机</span></button></h1>
+      <div class="year-tools">
+        <button type="button" id="earlier" class="move-year" title="上一年" aria-label="上一年"><svg class="ico"><use href="#i-left"/></svg></button>
+        <button id="year-button" aria-haspopup="dialog" title="选择投稿年份"><span id="year-accessible">2017</span> 年<svg class="ico arrow"><use href="#i-down"/></svg></button>
+        <button type="button" id="later" class="move-year" title="下一年" aria-label="下一年"><svg class="ico"><use href="#i-right"/></svg></button>
+        <button id="month-button" aria-haspopup="dialog">
+          <svg class="ico"><use href="#i-calendar"/></svg><span id="month-label">全部月份</span><svg class="ico arrow"><use href="#i-down"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  <main class="container">
+    <section class="library" aria-label="视频片单">
+      <div class="channels">
+        <nav class="feed-tabs" aria-label="推荐与热门">
+          <button id="recommend" title="当前时间的精选推荐"><span><svg class="ico"><use href="#i-pinwheel"/></svg></span>推荐</button>
+          <button id="popular" title="按播放量查看当前时间的热门投稿"><span><svg class="ico"><use href="#i-hot"/></svg></span>热门</button>
+        </nav>
+        <nav id="categories" class="categories" aria-label="视频分类"></nav>
+        <button id="show-channels" aria-label="全部分区和主题" title="全部分区和主题" aria-haspopup="dialog"><svg class="ico"><use href="#i-down"/></svg></button>
+        <div class="channel-tools">
+          <button id="time-toggle" aria-expanded="false" aria-controls="timeline"><svg class="ico"><use href="#i-time"/></svg>时间轴</button>
+          <button class="filter-toggle" id="filters" aria-expanded="false" aria-controls="filter-panel"><svg class="ico"><use href="#i-filter"/></svg><span id="filter-label">筛选</span></button>
+          <button id="open-pins" title="管理常用搜索和最近搜索" aria-haspopup="dialog"><svg class="ico"><use href="#i-bookmark"/></svg>常用搜索</button>
+          <label class="select-box" id="sort-box">
+            <svg class="ico"><use href="#i-sort"/></svg>
+            <span id="sort-label">综合推荐</span>
+            <select id="sort" aria-label="排序方式">
+              <option value="default">综合推荐</option>
+              <option value="click">最多播放</option>
+              <option value="quiet">小众优先</option>
+              <option value="pubdate">最新投稿</option>
+              <option value="oldest">最早投稿</option>
+              <option value="duration">时长最短</option>
+              <option value="longest">时长最长</option>
+              <option value="random">随机排序</option>
+            </select>
+          </label>
+          <button id="layout" title="切换到列表" aria-label="切换到列表"><svg class="ico"><use href="#i-rows"/></svg><span>列表</span></button>
+          <button id="how-to" aria-haspopup="dialog"><svg class="ico"><use href="#i-help"/></svg>使用说明</button>
+        </div>
+        <button id="shuffle" class="outline" title="换一批当前投稿" aria-label="换一换"><svg class="ico"><use href="#i-refresh"/></svg><span>换一换</span></button>
+      </div>
+      <nav id="timeline" aria-label="投稿年份" hidden>
+        <button class="year-page" id="track-prev" aria-label="时间轴上一年"><svg class="ico"><use href="#i-left"/></svg></button>
+        <div id="year-track"></div>
+        <button class="year-page" id="track-next" aria-label="时间轴下一年"><svg class="ico"><use href="#i-right"/></svg></button>
+      </nav>
+      <div class="context" id="context" hidden>
+        <button class="back" id="back-home" aria-label="回到当年精选" title="回到当年精选"><svg class="ico"><use href="#i-back"/></svg></button>
+        <h2 id="list-title"></h2>
+        <button id="lock-label" class="lock-label" aria-haspopup="dialog"></button>
+        <span class="minor" id="list-count"></span>
+        <input id="local-keyword" type="search" placeholder="在当前列表查找" maxlength="80" aria-label="在当前列表查找" autocomplete="off" hidden>
+        <button id="pin-query" class="muted" hidden aria-pressed="false"><svg class="ico"><use href="#i-bookmark"/></svg><span>保存搜索</span></button>
+        <button id="copy-query" class="muted" title="复制带日期的 B 站搜索链接" aria-label="复制带日期的 B 站搜索链接" hidden><svg class="ico"><use href="#i-copy"/></svg><span>复制搜索链接</span></button>
+        <button id="folder-select" class="muted" hidden><svg class="ico"><use href="#i-folder"/></svg><span>切换片单</span></button>
+        <button id="clear-history" class="muted push" hidden><svg class="ico"><use href="#i-trash"/></svg>清空本年记录</button>
+        <a id="go-search" class="text-action push" rel="noopener noreferrer" target="_blank" hidden>在 B 站搜更多<svg class="ico"><use href="#i-open"/></svg></a>
+      </div>
+
+      <section id="filter-panel" aria-label="详细筛选" hidden>
+        <div class="filter-row"><h3>投稿时间</h3><div class="filter-values">
+          <button class="time-filter" id="filter-date"></button><span id="quarter-group"></span>
+        </div></div>
+        <div class="filter-row" id="source-options" hidden><h3>搜索来源</h3><div id="f-source" class="filter-values">
+          <button data-value="both">片单和 B 站</button><button data-value="local">仅本地片单</button><button data-value="site">仅 B 站搜索</button>
+        </div></div>
+        <div class="filter-row"><h3>搜索范围</h3><div id="f-scope" class="filter-values"></div></div>
+        <div class="filter-row"><h3>视频时长</h3><div id="f-length" class="filter-values"></div></div>
+        <div class="filter-row"><h3>播放量</h3><div id="f-plays" class="filter-values"></div></div>
+        <div class="filter-row"><h3>观看状态</h3><div id="f-status" class="filter-values"></div></div>
+        <form id="fine-form" class="fine-form" autocomplete="off">
+          <label>UP 主<input id="creator" maxlength="80" placeholder="输入昵称"></label>
+          <label>排除词<input id="exclude" maxlength="120" placeholder="多个词用空格隔开"></label>
+          <button class="muted" id="clear-filters" type="button">重置筛选</button><button class="primary" type="submit">完成</button>
+        </form>
+        <p id="scope-hint" class="minor"></p>
+      </section>
+      <div id="active-filters" hidden></div>
+      <div class="folder-strip" id="folder-strip" hidden></div>
+      <div class="notice" id="notice" role="status" hidden>
+        <span class="spinner" id="loading" hidden></span>
+        <span id="notice-text"></span><button id="retry" class="text-action" hidden>重试</button>
+      </div>
+      <div id="announcement" class="sr" aria-live="polite"></div>
+      <section id="spotlight" aria-roledescription="轮播图" aria-label="当期推荐" hidden>
+        <div class="slide-frame">
+          <a id="slide-link" target="_blank" rel="noopener noreferrer">
+            <div id="slide-art"></div>
+            <div class="slide-footer"><div id="slide-title"></div></div>
+          </a>
+          <div id="slide-keys">
+            <button id="slide-back" aria-label="上一个推荐" title="上一个推荐"><svg class="ico"><use href="#i-left"/></svg></button>
+            <button id="slide-next" aria-label="下一个推荐" title="下一个推荐"><svg class="ico"><use href="#i-right"/></svg></button>
+          </div>
+          <div id="slide-dots" role="group" aria-label="选择推荐视频"></div>
+          <button id="slide-toggle" aria-label="暂停轮播" title="暂停轮播"></button>
+        </div>
+      </section>
+      <div id="grid" class="video-grid"></div>
+      <div id="empty" hidden>
+        <img src="@@ICON@@" width="62" height="58" alt="">
+        <h3 id="empty-title"></h3>
+        <p id="empty-tip"></p>
+        <div class="empty-actions"><button id="reset" class="outline">回到当年精选</button><button id="relax" class="outline" hidden>清除附加筛选</button><button id="native-empty" class="primary" hidden>联网搜索</button><a class="primary" id="external-empty" target="_blank" rel="noreferrer noopener">去 B 站搜索<svg class="ico"><use href="#i-open"/></svg></a></div>
+      </div>
+      <div class="pagination">
+        <button class="outline" id="more">加载更多<svg class="ico"><use href="#i-down"/></svg></button>
+        <button class="outline" id="live-more" hidden>继续搜索 B 站</button>
+        <span class="minor" id="end-note"></span>
+      </div>
+      <div id="explore" class="explore">
+        <span id="explore-label"></span><div id="explore-topics"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="container"><span>非官方本地工具 · 视频由哔哩哔哩提供 · 按北京时间筛选投稿日期</span><button id="about" class="muted"><svg class="ico"><use href="#i-help"/></svg>使用说明</button></footer>
+  <button hidden id="to-top" class="i-button" title="回到顶部" aria-label="回到顶部"><svg class="ico"><use href="#i-up"/></svg></button>
+  <dialog id="channel-popup" class="panel" aria-labelledby="channel-title">
+    <div class="panel-head"><h2 id="channel-title">更多分区</h2><button class="i-button close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <p id="channel-period" class="minor"></p>
+    <div id="channel-list"></div>
+  </dialog>
+  <dialog id="chooser" class="panel" aria-labelledby="chooser-title">
+    <div class="panel-head"><h2 id="chooser-title">选择年份</h2><button class="i-button close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div id="choices"></div>
+    <div id="month-chart" hidden></div>
+    <div id="range-picker" hidden>
+      <h3>自定义年份范围</h3>
+      <div class="range-controls">
+        <select id="from-year" aria-label="起始年份"></select>
+        <span>至</span>
+        <select id="to-year" aria-label="结束年份"></select>
+        <button class="primary" id="apply-years">应用</button>
+      </div>
+    </div>
+    <form id="date-form" class="date-form">
+      <h3>精确到日 <span>包含起止两天</span></h3>
+      <div class="range-controls">
+        <input id="from-date" type="date" min="2009-01-01" aria-label="起始日期" required>
+        <span>至</span>
+        <input id="to-date" type="date" min="2009-01-01" aria-label="结束日期" required>
+        <button class="primary" type="submit">确定</button>
+      </div>
+      <div class="date-extra"><button type="button" class="muted" id="only-day">只看起始日</button><button type="button" class="muted" id="same-day">那年今日</button></div>
+      <p id="time-error" class="error" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <dialog id="watch" aria-labelledby="current-title">
+    <div class="screen-area">
+      <div id="screen"></div>
+      <div class="watch-detail">
+        <h2 id="current-title"></h2>
+        <div class="byline" id="current-meta"></div>
+        <div class="watch-actions">
+          <button id="prev" class="outline" title="上一条 (P)" aria-label="上一条"><svg class="ico"><use href="#i-past"/></svg></button>
+          <button id="next" class="outline" title="下一条 (N)"><svg class="ico"><use href="#i-next"/></svg>下一条</button>
+          <button id="star-current" class="outline"><svg class="ico"><use href="#i-star"/></svg><span>收藏</span></button>
+          <button id="later-current" class="outline" title="稍后再看" aria-label="稍后再看"><svg class="ico"><use href="#i-later"/></svg><span>稍后再看</span></button>
+          <button id="folder-current" class="outline" title="加入片单" aria-label="加入片单"><svg class="ico"><use href="#i-folder"/></svg></button>
+          <button id="copy" class="outline"><svg class="ico"><use href="#i-copy"/></svg><span>复制链接</span></button>
+          <button id="play-more" class="outline" title="分 P、跳转、弹幕与播放设置" aria-label="播放设置"><svg class="ico"><use href="#i-filter"/></svg></button>
+          <button id="theater" class="outline" title="宽屏模式" aria-label="宽屏模式"><svg class="ico"><use href="#i-expand"/></svg></button>
+          <a id="visit" class="text-action push" target="_blank" rel="noopener noreferrer">在 B 站打开<svg class="ico"><use href="#i-open"/></svg></a>
+        </div>
+        <div class="play-progress" id="play-progress" hidden><span id="resume-note"></span><button class="text-action" id="restart-video">从头播放</button></div>
+        <div class="watch-note"><span id="playback-tip">如果加载失败、需要登录或想看其他分 P，可在 B 站打开。</span><button id="reload-video" title="重新加载当前视频"><svg class="ico"><use href="#i-refresh"/></svg>重新加载</button></div>
+      </div>
+    </div>
+    <aside class="playlist">
+      <div class="panel-head"><h3><svg class="ico"><use href="#i-list"/></svg><span id="queue-title"></span></h3><button class="i-button close" aria-label="关闭播放器" title="关闭播放器 (Esc)" autofocus><svg class="ico"><use href="#i-close"/></svg></button></div>
+      <div id="queue-tools"><span id="queue-count"></span><label class="inline-check" id="autonext-label" hidden><input id="autonext" type="checkbox">自动连播</label><button class="muted" id="mix-queue" title="打乱后续顺序"><svg class="ico"><use href="#i-shuffle"/></svg>打乱</button></div>
+      <div id="queue"></div>
+    </aside>
+  </dialog>
+  <dialog id="settings" class="panel" aria-labelledby="settings-title">
+    <div class="panel-head"><h2 id="settings-title">我的时光机</h2><button class="i-button close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="settings-tabs"><button id="tab-library">我的片单</button><button id="tab-search">常用搜索</button><button id="tab-player">播放设置</button><button id="tab-data">数据管理</button></div>
+    <section id="page-library" class="settings-body">
+      <h3 id="folder-heading">我的片单</h3>
+      <p class="helper" id="folder-intro"></p>
+      <form id="new-folder" class="inline-form"><input type="text" id="folder-name" maxlength="32" required placeholder="给片单起个名字" aria-label="片单名称" autocomplete="off"><button type="submit" class="primary" id="folder-submit">新建</button></form>
+      <div id="folder-list" class="settings-list"></div>
+      <button class="outline" id="all-folders">打开收藏夹</button>
+    </section>
+    <section id="page-search" class="settings-body" hidden>
+      <h3>常用搜索</h3><p class="helper">在搜索结果旁点击「保存搜索」，下次可一键恢复关键词、投稿时间和筛选条件。</p>
+      <div id="pin-list" class="settings-list"></div>
+      <h3>最近搜索</h3>
+      <div id="recent-list" class="settings-list"></div>
+      <label class="check-row" id="live-setting"><input type="checkbox" id="live-enabled">提交关键词时同时搜索 B 站</label>
+      <label class="check-row"><input type="checkbox" id="record-search">保存最近搜索到本机</label>
+      <button id="clear-searches" class="muted">清空最近搜索</button>
+    </section>
+    <form id="page-player" class="settings-body" hidden>
+      <div id="jump-controls" hidden>
+        <h3>跳转到</h3>
+        <div class="jump-grid">
+          <label>分 P<input type="number" id="part" min="1" max="10000" value="1" required></label>
+          <label>开始时间<input type="text" id="start-at" placeholder="秒数或 02:30" maxlength="12" autocomplete="off"></label>
+        </div>
+        <p class="helper">分 P 从 1 开始。没有对应分 P 时请在 B 站查看原稿。</p>
+      </div>
+      <h3>播放偏好</h3>
+      <label class="check-row"><input type="checkbox" id="play-auto">打开视频时自动播放</label>
+      <label class="check-row"><input type="checkbox" id="play-mute">默认静音</label>
+      <label class="check-row"><input type="checkbox" id="play-dm">默认显示弹幕</label>
+      <label class="check-row" id="resume-choice"><input type="checkbox" id="play-resume">记住播放进度，下次从上次位置继续</label>
+      <label class="check-row" id="continue-choice"><input type="checkbox" id="play-next">播完后自动播放片单下一条</label>
+      <label class="check-row"><input type="checkbox" id="record-history">记录打开过的视频</label>
+      <label class="stop-at">定时停止<select id="timer"><option value="0">关闭</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option><option value="90">90 分钟</option></select></label>
+      <p id="play-hint" class="helper"></p>
+      <button class="primary" id="save-player" type="submit">保存设置</button>
+    </form>
+    <section id="page-data" class="settings-body" hidden>
+      <h3>当前结果</h3>
+      <p class="helper" id="export-count"></p>
+      <div class="settings-actions">
+        <button class="outline" id="export-csv"><svg class="ico"><use href="#i-export"/></svg>导出 CSV</button>
+        <button class="outline" id="folder-batch"><svg class="ico"><use href="#i-folder"/></svg>把已显示视频加入片单</button>
+      </div>
+      <h3>本机备份</h3>
+      <p class="helper" id="local-count"></p>
+      <p class="helper">备份包含收藏、片单、稍后再看、历史记录、播放进度和搜索记录。导入时按 BV 号合并，不覆盖已有记录。请妥善保管备份文件。</p>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      <div class="settings-actions"><button class="outline" id="export-backup">导出备份</button><button class="outline" id="import-backup">导入备份</button></div>
+      <div class="settings-actions"><button id="clear-all-history" class="muted">清空全部历史和进度</button><button id="clear-later" class="muted">清空稍后再看</button></div>
+      <p class="helper">数据保存在当前电脑。导出和导入不会改动 B 站账号。</p>
+    </section>
+    <p class="error" id="settings-error" role="alert" hidden></p>
+    <div class="settings-foot"><button id="help-open" class="muted"><svg class="ico"><use href="#i-help"/></svg>使用说明与快捷键</button><span>B站时光机 3.0</span></div>
+  </dialog>
+  <dialog id="item-menu" class="panel" aria-labelledby="item-title">
+    <div class="panel-head"><h2 id="item-title">视频操作</h2><button class="i-button close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div id="item-actions"></div>
+  </dialog>
+  <dialog id="info" class="panel" aria-labelledby="info-title">
+    <div class="panel-head"><h2 id="info-title">关于时光机</h2><button class="i-button close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+    <div class="info-copy">
+      <p><b>首页推荐</b>点击轮播封面播放，用左右箭头或滑动切换。右上角可暂停轮播。「热门」按当前时间范围内的播放量排序。「时间轴」可以展开和收起年份列表。</p>
+      <p><b>按投稿时间浏览</b><span id="data-info"></span>点击站头年份或搜索框左侧的日期，可以指定年份、连续几年或起止日。列表、随机播放和下一条都会遵守当前筛选。</p>
+      <p><b>搜索写法</b>试试「17年 我的世界」「2017年3月 鬼畜 -合集」「2017-02-10 拜年祭」或「@老番茄」。多个词同时匹配。把年份放在双引号里可按文字搜索。点击昵称可以看这位 UP 主在所选时间的投稿。</p>
+      <p><b>快捷键</b><kbd>/</kbd> 搜索，<kbd>F</kbd> 筛选，<kbd>Y</kbd> 选日期，<kbd>Esc</kbd> 关闭弹窗。播放时按 <kbd>P</kbd> 上一条，<kbd>N</kbd> 下一条。焦点在 B 站播放器内时使用原站快捷键。</p>
+      <p><b>想找更多视频？</b><span id="search-info"></span>跳转到 B 站后，页面推荐、登录和验证由 B 站管理。片单没有收录全站所有视频，播放数为收录时的近似值，分类为便于浏览的整理结果。</p>
+      <p><b>收藏与记录</b>点击星标或时钟，在本机收藏或加入稍后再看。点右上角的设置齿轮管理自建片单和备份。默认记录最近打开的 200 个视频，记录不会同步到 B 站收藏夹。移动网页或清理浏览数据可能影响记录。</p>
+      <p><b>视频来自 B 站</b>内置片单和搜索可在本地使用，加载更多封面、在线视频需要联网。部分稿件可能已下架或限制站外播放。本工具与哔哩哔哩无隶属关系。</p>
+      <p class="credits"><a href="https://www.bilibili.com/v/popular/history/" target="_blank" rel="noopener noreferrer">入站必刷</a><a href="https://player.bilibili.com/" target="_blank" rel="noopener noreferrer">官方播放器</a></p>
+    </div>
+  </dialog>
+  <dialog id="confirm" class="panel" aria-labelledby="confirm-title">
+    <div class="panel-head"><h2 id="confirm-title">清空记录</h2></div>
+    <p id="confirm-text"></p><div class="confirm-actions"><button class="outline close" autofocus>取消</button><button class="primary" id="confirm-clear">确认清空</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请在启用了 JavaScript 的浏览器中打开此文件。</noscript>
+  <script type="application/json" id="catalog">@@CATALOG@@</script>
+  <script type="application/json" id="featured-data">@@FEATURED@@</script>
+  <script type="application/json" id="comments-data">@@COMMENTS@@</script>
+  <script type="application/json" id="previews">@@PREVIEWS@@</script>
+  <script>@@CORE@@</script>
+  <script>@@FEATURES@@</script>
+  <script>@@LIBRARY@@</script>
+  <script>@@APP@@</script>
+</body>
+</html>
