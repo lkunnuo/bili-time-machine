@@ -1,0 +1,11 @@
+海边列车横幅
+============
+
+原图 `src/assets/seaside.png`，插画使用内置 image_gen 生成。以下为最终提示词。
+
+Use case: illustration-story
+Asset type: panoramic masthead illustration for a nostalgic Chinese video time machine.
+Make one uninterrupted, ultra-wide 3:1 LANDSCAPE panoramic 16-bit pixel art illustration. This is pure artwork with absolutely no typography, borders, lettering, logos, numbers or UI. It will be viewed through a very wide horizontal slice, so keep all important elements across the middle horizontal third of the canvas.
+Scene: magical summer sunset along an East Asian seaside commuter railway. A small, beautifully drawn vintage two-car teal and cream electric train with warm yellow lit windows travels toward the right on the elevated coastal tracks, seen at shallow three-quarter angle, located around 75% of the image width, centered vertically, occupying roughly 28% of the image width. Poles with thin looping railway catenary wires frame the far right. Far below and beyond are a quiet glittering ocean bay, layers of hazy blue-purple islands and a distant seaside town with illuminated windows. A big soft butter-yellow setting sun and its warm coral reflection in the water just to the left of the train near 61% across, towering peach-pink cumulus cloud banks, tiny distant birds, a few tiny sparkling four-pointed stars. Last light catches foliage and track edges. The scene should feel like a fond memory after school. No people.
+Composition: panoramic, captivating and airy. Place the entire miniature train, sun and horizon within the central horizontal strip between 35% and 64% canvas height for a very wide crop. Asymmetrical. The LEFT third recedes into calm deep indigo-blue sky and shadowy blue coastal hills for future white lettering, no foreground objects there. Seamlessly open up to warm luminous peach light on the right. Continue the illustration into the top and bottom margins. No fake letterboxing.
+Style: premium hand-placed pixel art wallpaper, crisp stepped square pixel edges, beautifully controlled medium-fine pixel grid, thoughtfully shaded colour clusters, illustrated volumetric pixel clouds, lovely atmospheric perspective, lush colors, evocative, soft and luminous yet pixel-sharp. Rich cobalt, iris purple, periwinkle, coral pink and apricot with turquoise accents. No blur, no photorealism, no 3D, no overlaid graphic elements.
